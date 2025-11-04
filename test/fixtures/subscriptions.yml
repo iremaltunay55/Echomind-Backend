@@ -1,0 +1,23 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  package: one
+  status: MyString
+  payment_reference: MyString
+  payment_provider: MyString
+  started_at: 2025-11-04 13:45:11
+  expires_at: 2025-11-04 13:45:11
+  auto_renew: false
+  metadata: 
+
+two:
+  user: two
+  package: two
+  status: MyString
+  payment_reference: MyString
+  payment_provider: MyString
+  started_at: 2025-11-04 13:45:11
+  expires_at: 2025-11-04 13:45:11
+  auto_renew: false
+  metadata: 

@@ -1,0 +1,246 @@
+{
+  "info": {
+    "name": "Echomind API",
+    "description": "Echomind çekirdek API Postman koleksiyonu",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/auth/register", "host": ["{{baseUrl}}"], "path": ["api","v1","auth","register"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user\": {\n    \"email\": \"learner@example.com\",\n    \"password\": \"Password!23\",\n    \"password_confirmation\": \"Password!23\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/auth/login", "host": ["{{baseUrl}}"], "path": ["api","v1","auth","login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"session\": {\n    \"email\": \"learner@example.com\",\n    \"password\": \"Password!23\"\n  }\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "item": [
+        {
+          "name": "Show profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/profile", "host": ["{{baseUrl}}"], "path": ["api","v1","profile"] }
+          }
+        },
+        {
+          "name": "Update profile",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/profile", "host": ["{{baseUrl}}"], "path": ["api","v1","profile"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user\": {\n    \"first_name\": \"Learning\",\n    \"last_name\": \"Hero\"\n  }\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Packages",
+      "item": [
+        {
+          "name": "List packages",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/packages", "host": ["{{baseUrl}}"], "path": ["api","v1","packages"] }
+          }
+        },
+        {
+          "name": "Show package",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/packages/starter-plan", "host": ["{{baseUrl}}"], "path": ["api","v1","packages","starter-plan"] }
+          }
+        },
+        {
+          "name": "Package features",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/packages/starter-plan/features", "host": ["{{baseUrl}}"], "path": ["api","v1","packages","starter-plan","features"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Subscriptions",
+      "item": [
+        {
+          "name": "My subscriptions",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/subscriptions", "host": ["{{baseUrl}}"], "path": ["api","v1","subscriptions"] }
+          }
+        },
+        {
+          "name": "Create subscription (purchase)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/subscriptions", "host": ["{{baseUrl}}"], "path": ["api","v1","subscriptions"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subscription\": {\n    \"package_id\": 1,\n    \"payment_provider\": \"manual\",\n    \"payment_reference\": \"DEV-ORDER-123\",\n    \"auto_renew\": true,\n    \"metadata\": {\n      \"note\": \"seed purchase\"\n    }\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Cancel subscription",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/subscriptions/1", "host": ["{{baseUrl}}"], "path": ["api","v1","subscriptions","1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subscription\": {\n    \"status\": \"cancelled\"\n  }\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Content",
+      "item": [
+        {
+          "name": "List courses",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/courses", "host": ["{{baseUrl}}"], "path": ["api","v1","courses"] } }
+        },
+        {
+          "name": "Course details",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/courses/beginner-foundations", "host": ["{{baseUrl}}"], "path": ["api","v1","courses","beginner-foundations"] } }
+        },
+        {
+          "name": "Lessons in course",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/courses/beginner-foundations/lessons", "host": ["{{baseUrl}}"], "path": ["api","v1","courses","beginner-foundations","lessons"] } }
+        },
+        {
+          "name": "Exercises for a lesson",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/lessons/greetings-and-introductions/exercises", "host": ["{{baseUrl}}"], "path": ["api","v1","lessons","greetings-and-introductions","exercises"] } }
+        },
+        {
+          "name": "Sentences in lesson",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/lessons/greetings-and-introductions/sentences", "host": ["{{baseUrl}}"], "path": ["api","v1","lessons","greetings-and-introductions","sentences"] } }
+        },
+        {
+          "name": "Sentence details",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/lessons/greetings-and-introductions/sentences/1", "host": ["{{baseUrl}}"], "path": ["api","v1","lessons","greetings-and-introductions","sentences","1"] } }
+        },
+        {
+          "name": "Lesson progress (show)",
+          "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/v1/lessons/greetings-and-introductions/progress", "host": ["{{baseUrl}}"], "path": ["api","v1","lessons","greetings-and-introductions","progress"] } }
+        },
+        {
+          "name": "Lesson progress (update)",
+          "request": {
+            "method": "PATCH",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/lessons/greetings-and-introductions/progress", "host": ["{{baseUrl}}"], "path": ["api","v1","lessons","greetings-and-introductions","progress"] },
+            "body": { "mode": "raw", "raw": "{\n  \"lesson_progress\": {\n    \"status\": \"in_progress\",\n    \"progress_percent\": 50\n  }\n}" }
+          }
+        },
+        {
+          "name": "Submit exercise",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/exercise_submissions", "host": ["{{baseUrl}}"], "path": ["api","v1","exercise_submissions"] },
+            "body": { "mode": "raw", "raw": "{\n  \"exercise_submission\": {\n    \"exercise_id\": 1,\n    \"response\": {\n      \"selected\": \"Good morning, nice to meet you.\"\n    }\n  }\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "List packages (admin)",
+          "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/v1/admin/packages", "host": ["{{baseUrl}}"], "path": ["api","v1","admin","packages"] } }
+        },
+        {
+          "name": "Create package",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/admin/packages", "host": ["{{baseUrl}}"], "path": ["api","v1","admin","packages"] },
+            "body": { "mode": "raw", "raw": "{\n  \"package\": {\n    \"title\": \"Starter Plan\",\n    \"slug\": \"starter-plan\",\n    \"description\": \"Yeni başlayanlar için.\",\n    \"level\": \"beginner\",\n    \"price_cents\": 1990,\n    \"currency\": \"USD\",\n    \"duration_in_days\": 30,\n    \"feature_summary\": \"Günlük dersler\",\n    \"active\": true\n  }\n}" }
+          }
+        },
+        {
+          "name": "Update package",
+          "request": {
+            "method": "PATCH",
+            "header": [ { "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/admin/packages/1", "host": ["{{baseUrl}}"], "path": ["api","v1","admin","packages","1"] },
+            "body": { "mode": "raw", "raw": "{\n  \"package\": {\n    \"active\": false\n  }\n}" }
+          }
+        },
+        {
+          "name": "Delete package",
+          "request": { "method": "DELETE", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/v1/admin/packages/1", "host": ["{{baseUrl}}"], "path": ["api","v1","admin","packages","1"] } }
+        },
+        {
+          "name": "Sentences list (admin)",
+          "request": { "method": "GET", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/v1/admin/lessons/greetings-and-introductions/sentences", "host": ["{{baseUrl}}"], "path": ["api","v1","admin","lessons","greetings-and-introductions","sentences"] } }
+        },
+        {
+          "name": "Create sentence",
+          "request": { "method": "POST", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" } ], "url": { "raw": "{{baseUrl}}/api/v1/admin/lessons/greetings-and-introductions/sentences", "host": ["{{baseUrl}}"], "path": ["api","v1","admin","lessons","greetings-and-introductions","sentences"] }, "body": { "mode": "raw", "raw": "{\n  \"sentence\": {\n    \"text\": \"Hello, my name is Alex.\",\n    \"translation\": \"Merhaba, benim adım Alex.\",\n    \"order_index\": 3\n  }\n}" } }
+        },
+        {
+          "name": "Update sentence",
+          "request": { "method": "PATCH", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" } ], "url": { "raw": "{{baseUrl}}/api/v1/admin/lessons/greetings-and-introductions/sentences/1", "host": ["{{baseUrl}}"], "path": ["api","v1","admin","lessons","greetings-and-introductions","sentences","1"] }, "body": { "mode": "raw", "raw": "{\n  \"sentence\": {\n    \"translation\": \"Merhaba, ben Alex.\"\n  }\n}" } }
+        },
+        {
+          "name": "Delete sentence",
+          "request": { "method": "DELETE", "header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ], "url": { "raw": "{{baseUrl}}/api/v1/admin/lessons/greetings-and-introductions/sentences/1", "host": ["{{baseUrl}}"], "path": ["api","v1","admin","lessons","greetings-and-introductions","sentences","1"] } }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" }
+  ]
+}
+
+

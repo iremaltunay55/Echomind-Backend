@@ -1,0 +1,25 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  lesson: one
+  title: MyString
+  prompt: MyText
+  exercise_type: MyString
+  difficulty: MyString
+  content: 
+  answer_key: 
+  order_index: 1
+  estimated_time_seconds: 1
+  explanation: MyText
+
+two:
+  lesson: two
+  title: MyString
+  prompt: MyText
+  exercise_type: MyString
+  difficulty: MyString
+  content: 
+  answer_key: 
+  order_index: 1
+  estimated_time_seconds: 1
+  explanation: MyText

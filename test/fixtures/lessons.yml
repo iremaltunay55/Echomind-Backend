@@ -1,0 +1,23 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  course: one
+  title: MyString
+  slug: MyString
+  description: MyText
+  content: MyText
+  objective: MyText
+  order_index: 1
+  estimated_duration_minutes: 1
+  media_url: MyString
+
+two:
+  course: two
+  title: MyString
+  slug: MyString
+  description: MyText
+  content: MyText
+  objective: MyText
+  order_index: 1
+  estimated_duration_minutes: 1
+  media_url: MyString

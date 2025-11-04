@@ -1,0 +1,23 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: MyString
+  slug: MyString
+  description: MyText
+  level: MyString
+  price_cents: 1
+  currency: MyString
+  duration_in_days: 1
+  feature_summary: MyText
+  active: false
+
+two:
+  title: MyString
+  slug: MyString
+  description: MyText
+  level: MyString
+  price_cents: 1
+  currency: MyString
+  duration_in_days: 1
+  feature_summary: MyText
+  active: false
